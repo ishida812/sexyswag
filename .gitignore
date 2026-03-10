@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+tasks.json
+.env
+*.egg-info/
+dist/
+build/

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}TASKR — Новая задача{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-eyebrow">Создание</div>
+  <h1 class="page-title">НОВАЯ ЗАДАЧА</h1>
+  <p class="page-subtitle">Заполни форму или используй AI-ассистента внизу экрана</p>
+</div>
+
+<div class="form-card">
+  <form method="post" action="/api/tasks">
+
+    <div class="form-group">
+      <label class="form-label" for="title">Название *</label>
+      <input class="form-input" id="title" name="title" type="text"
+             placeholder="Например: Купить молоко" required autofocus>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="description">Описание</label>
+      <textarea class="form-textarea" id="description" name="description"
+                placeholder="Дополнительные детали..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Приоритет</label>
+      <div class="priority-selector">
+        <input class="priority-option" type="radio" name="priority" id="p-low" value="low">
+        <label class="low" for="p-low">🟢 Низкий</label>
+
+        <input class="priority-option" type="radio" name="priority" id="p-medium" value="medium" checked>
+        <label class="medium" for="p-medium">🟡 Средний</label>
+
+        <input class="priority-option" type="radio" name="priority" id="p-high" value="high">
+        <label class="high" for="p-high">🔴 Высокий</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="due_date">Дедлайн</label>
+      <input class="form-input" id="due_date" name="due_date" type="date">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="tags">Теги</label>
+      <input class="form-input" id="tags" name="tags" type="text"
+             placeholder="работа, личное, срочно  (через запятую)">
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:8px;">
+      <button type="submit" class="btn btn-primary">Создать задачу →</button>
+      <a href="/tasks" class="btn btn-ghost">Отмена</a>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}TASKR — Главная{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-eyebrow">Панель управления</div>
+  <h1 class="page-title">DASHBOARD</h1>
+  <p class="page-subtitle">Обзор всех задач и активности</p>
+</div>
+
+<!-- Stats -->
+<div class="stats-grid">
+  <div class="stat-card accent">
+    <div class="stat-number">{{ total }}</div>
+    <div class="stat-label">Всего задач</div>
+  </div>
+  <div class="stat-card yellow">
+    <div class="stat-number">{{ pending }}</div>
+    <div class="stat-label">Активных</div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-number">{{ done }}</div>
+    <div class="stat-label">Выполнено</div>
+  </div>
+  <div class="stat-card red">
+    <div class="stat-number">{{ high_priority }}</div>
+    <div class="stat-label">Высокий приоритет</div>
+  </div>
+</div>
+
+<!-- Recent tasks -->
+<div class="section-header">
+  <h2 class="section-title">ПОСЛЕДНИЕ ЗАДАЧИ</h2>
+  <a href="/tasks" class="link-card">Все задачи →</a>
+</div>
+
+{% if recent_tasks %}
+<div class="task-list">
+  {% for task in recent_tasks %}
+  <div class="task-item {% if task.status == 'done' %}done{% endif %}">
+    <div class="task-check {% if task.status == 'done' %}checked{% endif %}" data-id="{{ task.id }}"></div>
+    <div class="task-info">
+      <div class="task-title">{{ task.title }}</div>
+      <div class="task-meta">
+        <span class="task-date">{{ task.created_at[:10] }}</span>
+        {% for tag in task.tags %}
+          <span class="task-tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    <span class="priority-badge priority-{{ task.priority }}">
+      {% if task.priority == 'high' %}Высокий{% elif task.priority == 'medium' %}Средний{% else %}Низкий{% endif %}
+    </span>
+    <div class="task-actions">
+      <button class="btn-icon danger btn-delete" data-id="{{ task.id }}" data-title="{{ task.title }}" title="Удалить">🗑</button>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-icon">✨</div>
+  <h3>ВСЁ ЧИСТО</h3>
+  <p>Задач пока нет. <a href="/add" style="color:var(--accent)">Добавь первую →</a></p>
+</div>
+{% endif %}
+
+<!-- Quick add CTA -->
+<div style="margin-top: 40px;">
+  <a href="/add" class="btn btn-primary">+ Добавить задачу</a>
+</div>
+{% endblock %}

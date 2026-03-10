@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}TASKR — Задачи{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-eyebrow">Список задач</div>
+  <h1 class="page-title">ЗАДАЧИ</h1>
+  <p class="page-subtitle">Всего в базе: {{ total_count }} задач</p>
+</div>
+
+<!-- Filters -->
+<div class="filters">
+  <span style="font-size:11px;font-family:var(--font-mono);color:var(--text-dim);align-self:center;letter-spacing:2px;">СТАТУС:</span>
+  <button class="filter-btn {% if current_status == 'all' %}active{% endif %}" data-filter="all" data-group="status">Все</button>
+  <button class="filter-btn {% if current_status == 'pending' %}active{% endif %}" data-filter="pending" data-group="status">Активные</button>
+  <button class="filter-btn {% if current_status == 'done' %}active{% endif %}" data-filter="done" data-group="status">Выполненные</button>
+
+  <span style="font-size:11px;font-family:var(--font-mono);color:var(--text-dim);align-self:center;letter-spacing:2px;margin-left:16px;">ПРИОРИТЕТ:</span>
+  <button class="filter-btn {% if current_priority == 'all' %}active{% endif %}" data-filter="all" data-group="priority">Все</button>
+  <button class="filter-btn {% if current_priority == 'high' %}active{% endif %}" data-filter="high" data-group="priority">🔴 Высокий</button>
+  <button class="filter-btn {% if current_priority == 'medium' %}active{% endif %}" data-filter="medium" data-group="priority">🟡 Средний</button>
+  <button class="filter-btn {% if current_priority == 'low' %}active{% endif %}" data-filter="low" data-group="priority">🟢 Низкий</button>
+</div>
+
+<!-- Task list -->
+{% if tasks %}
+<div class="task-list">
+  {% for task in tasks %}
+  <div class="task-item {% if task.status == 'done' %}done{% endif %}">
+    <div class="task-check {% if task.status == 'done' %}checked{% endif %}" data-id="{{ task.id }}"></div>
+    <div class="task-info">
+      <div class="task-title">{{ task.title }}</div>
+      <div class="task-meta">
+        <span class="task-date">{{ task.created_at[:10] }}</span>
+        {% if task.due_date %}
+          <span class="task-date" style="color:var(--accent2)">📅 {{ task.due_date }}</span>
+        {% endif %}
+        {% if task.description %}
+          <span class="task-date" style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ task.description }}</span>
+        {% endif %}
+        {% for tag in task.tags %}
+          <span class="task-tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    <span class="priority-badge priority-{{ task.priority }}">
+      {% if task.priority == 'high' %}Высокий{% elif task.priority == 'medium' %}Средний{% else %}Низкий{% endif %}
+    </span>
+    <div class="task-actions">
+      <button class="btn-icon danger btn-delete" data-id="{{ task.id }}" data-title="{{ task.title }}" title="Удалить">🗑</button>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-icon">📭</div>
+  <h3>ПУСТО</h3>
+  <p>Задач с такими фильтрами нет. <a href="/tasks" style="color:var(--accent)">Сбросить фильтры →</a></p>
+</div>
+{% endif %}
+
+<div style="margin-top:32px;">
+  <a href="/add" class="btn btn-primary">+ Новая задача</a>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}TASKR — Обо мне{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-eyebrow">Профиль</div>
+  <h1 class="page-title">ОБО МНЕ</h1>
+  <p class="page-subtitle">Персональный таск-менеджер с AI-интеграцией</p>
+</div>
+
+<div class="about-grid">
+
+  <div class="about-card" style="grid-column: 1 / -1; display:flex; gap:32px; align-items:center;">
+    <div style="width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;">👤</div>
+    <div>
+      <h2 style="font-family:var(--font-display);font-size:36px;letter-spacing:3px;">Ishida</h2>
+      <p style="color:var(--text-muted);margin-top:8px;"> Я студент 4 курса группы ИП-23 и это моя димломная работа <code style="font-family:var(--font-mono);color:var(--accent);font-size:12px;"></p>
+    </div>
+  </div>
+
+  <div class="about-card">
+    <h3>О ПРОЕКТЕ</h3>
+    <p style="color:var(--text-muted);font-size:14px;line-height:1.7;">
+      Legacy — персональный менеджер задач с поддержкой AI-ассистента.
+      Работает локально, данные хранятся в JSON-файле.
+    </p>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;">
+        <span style="color:var(--text-muted)">Версия</span>
+        <span style="font-family:var(--font-mono);color:var(--accent)">1.0.0</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;">
+        <span style="color:var(--text-muted)">Хранилище</span>
+        <span style="font-family:var(--font-mono);color:var(--green)">JSON (локально)</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;">
+        <span style="color:var(--text-muted)">AI режим</span>
+        <span style="font-family:var(--font-mono);color:var(--yellow)">Заглушка</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-card">
+    <h3>СТЕК</h3>
+    <ul class="skill-list">
+      <li>Python · FastAPI</li>
+      <li>Jinja2 Templates</li>
+      <li>HTML / CSS / JS</li>
+      <li>JSON Storage</li>
+      <li>AI Mock Module</li>
+    </ul>
+  </div>
+
+  <div class="about-card">
+    <h3>КОМАНДЫ AI</h3>
+    <ul class="skill-list">
+      <li>Добавь задачу: [название]</li>
+      <li>Удали [название задачи]</li>
+      <li>Отметь выполненной [название]</li>
+      <li>Покажи список задач</li>
+    </ul>
+  </div>
+
+  <div class="about-card">
+    <h3>КАК ЗАПУСТИТЬ</h3>
+    <div style="background:var(--bg);border-radius:8px;padding:16px;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);line-height:2;">
+      <div><span style="color:var(--accent)">$</span> pip install fastapi uvicorn jinja2 aiofiles</div>
+      <div><span style="color:var(--accent)">$</span> uvicorn main:app --reload</div>
+      <div style="margin-top:8px;color:var(--green)">→ http://localhost:8000</div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
